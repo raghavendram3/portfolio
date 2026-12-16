@@ -60,11 +60,7 @@
               <li><a href="#contact"          class="site-nav__link">Contact</a></li>
             </ul>
           </nav>
-          <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
-              <path d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-          </button>
+          
         </div>
       </div>
     </header>
@@ -72,20 +68,14 @@
     <main id="main">
 
       <section class="hero">
-        <canvas id="nn-canvas" aria-hidden="true"></canvas>
-        <div class="hero__orb"           aria-hidden="true"></div>
-        <div class="hero__orb-secondary" aria-hidden="true"></div>
         <div class="container">
           <div class="hero__content">
             <div class="hero__text">
-              <span class="hero__greeting">Hello, I'm</span>
+              <span class="hero__greeting">Computational materials scientist</span>
               <h1 class="hero__name">Raghavendra <em>Meena</em></h1>
               <p class="hero__tagline">
-                A computational materials scientist exploring the frontiers of
-                <strong>sustainable catalysis</strong> through density functional theory,
-                <em>ab initio</em> molecular dynamics, microkinetic modeling, metadynamics,
-                and machine learning &mdash; at Wageningen University &amp; Research.
-              </p>
+                I study how atoms rearrange at surfaces, from the way alloys oxidize to how catalysts turn biomass into fuels.</p>
+              <p class="position">Postdoctoral researcher · University of Central Florida</p>
               <div class="hero__cta">
                 <a href="/pubs.html" class="btn btn--primary">
                   View Publications
@@ -93,7 +83,7 @@
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                   </svg>
                 </a>
-                <a href="/cv.html" class="btn btn--secondary">Download CV</a>
+                <a href="/cv.html" class="btn btn--secondary">View CV</a>
               </div>
             </div>
             <div class="hero__photo-wrapper">
@@ -109,31 +99,16 @@
       </section>
 
       <div class="container">
-        <section class="cv-section">
-          <h2 class="cv-section__title">Biography</h2>
-          <p style="font-size:0.97rem;color:var(--text-secondary);line-height:1.8;">
-            Raghavendra Meena completed a BS-MS degree (2015&ndash;2020) in Chemistry &amp; Physics
-            from IISER Pune, India, including a full-year Master's thesis under Prof. Michele
-            Casula at Sorbonne Universit&eacute;, France. During his BS-MS he completed research
-            internships in computational chemistry with Prof. Prasenjit Ghosh (IISER Pune,
-            2018&ndash;19), Prof. Eluvathingal D. Jemmis (IISc Bangalore, 2018), Prof. Amlan K. Roy
-            (IISER Kolkata, 2017), and Prof. Manikandan Paranjothy (IIT Jodhpur, 2016). He was
-            awarded the National Talent Search Examination Scholarship (2013&ndash;2015) and the
-            INSPIRE Scholarship by the Department of Science and Technology (2015&ndash;2020), both
-            recognising academic merit at the national level. An Erasmus+ Fellowship supported
-            his time in France.
-          </p>
-          <p style="font-size:0.97rem;color:var(--text-secondary);line-height:1.8;margin-top:1rem;">
-            In October 2020 he joined as a joint PhD candidate between the Biobased Chemistry
-            and Technology group and the Laboratory of Organic Chemistry at Wageningen
-            University, under the supervision of Prof. Harry Bitter, Prof. Han Zuilhof, and
-            Dr. Guanna Li. His PhD research &mdash; <em>Multiscale Modeling of Molybdenum and
-            Tungsten Carbide Catalysts for Sustainable Biomass Conversion</em> &mdash; broadly applies
-            computational materials science and theoretical chemistry to sustainable catalysis,
-            biomass conversion, plastic waste upcycling, and electrochemical transformations.
-            Outside of research, he enjoys football, chess, photography, building trading
-            algorithms, and learning musical instruments.
-          </p>
+        <section class="feature">
+          <div><span class="section__label">Featured research</span>
+          <h2>How do we remove oxygen from biomass?</h2></div>
+          <div><p>It takes many reactions to turn a plant-derived acid into a fuel. In my doctoral research at Wageningen, I traced that sequence down to a single stubborn bond in butanol. Could changing just a few atoms on the catalyst make that bond easier to break?</p>
+          <a href="/pubs.html#first">Explore all five first-author studies →</a></div>
+        </section>
+        <section class="feature">
+          <h2>About me</h2>
+          <div><p>I studied chemistry and physics at IISER Pune and worked on graphene at Sorbonne University. At Wageningen University &amp; Research, I earned my PhD studying carbide catalysts, then trained machine-learning models for carbon dioxide conversion and polymer degradation.</p>
+          <p>In the Department of Physics at UCF, I now simulate three-metal alloys and study how individual atoms change the electric field at copper surfaces. Away from my desk, I enjoy chess, football and <a href="/photography.html">photography</a>.</p></div>
         </section>
       </div>
 
@@ -185,161 +160,6 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    const header = document.getElementById('header');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 50);
-    }, { passive: true });
-    const observer = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
   </script>
-
-  <script>
-  /* neural-bg — inlined, no external file needed */
-  (function (global) {
-    'use strict';
-    var PALETTE = [
-      { r:30,  g:200, b:212 },
-      { r:30,  g:200, b:212 },
-      { r:30,  g:200, b:212 },
-      { r:155, g:111, b:212 },
-      { r:201, g:162, b:39  },
-      { r:224, g:90,  b:43  },
-    ];
-    var DEFAULTS = {
-      nodeCount:160, connectDist:280, mouseRadius:175,
-      repelForce:0.022, clickForce:0.065,
-      speed:0.38, friction:0.983,
-      sizeMin:1.8, sizeMax:3.8, pulseSpeed:0.016,
-      edgeAlpha:0.36, nodeAlpha:0.52, glowSize:6,
-    };
-    function rgba(c,a){ return 'rgba('+c.r+','+c.g+','+c.b+','+a.toFixed(3)+')'; }
-    function rndColor(){ return PALETTE[Math.floor(Math.random()*PALETTE.length)]; }
-    function d2(ax,ay,bx,by){ var dx=ax-bx,dy=ay-by; return dx*dx+dy*dy; }
-
-    function initNeuralBg(id, userCfg) {
-      var canvas = document.getElementById(id);
-      if (!canvas) { console.warn('neural-bg: #'+id+' not found'); return null; }
-      var cfg={};
-      for (var k in DEFAULTS) cfg[k]=DEFAULTS[k];
-      if (userCfg) for (var k in userCfg) cfg[k]=userCfg[k];
-      var ctx=canvas.getContext('2d'), parent=canvas.parentElement;
-      var W=0,H=0,nodes=[],raf=null,frame=0,clicking=false;
-      var mouseX=-9999,mouseY=-9999;
-      var cd2=cfg.connectDist*cfg.connectDist, mr2=cfg.mouseRadius*cfg.mouseRadius;
-
-      function resize(){
-        var dpr=Math.min(window.devicePixelRatio||1,2);
-        W=parent.clientWidth; H=parent.clientHeight;
-        if(!W||!H) return;
-        canvas.width=W*dpr; canvas.height=H*dpr;
-        canvas.style.width=W+'px'; canvas.style.height=H+'px';
-        ctx.setTransform(dpr,0,0,dpr,0,0);
-      }
-      function makeNode(){
-        var a=Math.random()*Math.PI*2, s=cfg.speed*(0.5+Math.random()*0.5);
-        return { x:Math.random()*W, y:Math.random()*H,
-                 vx:Math.cos(a)*s, vy:Math.sin(a)*s,
-                 size:cfg.sizeMin+Math.random()*(cfg.sizeMax-cfg.sizeMin),
-                 col:rndColor(), phase:Math.random()*Math.PI*2,
-                 amp:0.35+Math.random()*0.55 };
-      }
-      function initNodes(){ nodes=[]; for(var i=0;i<cfg.nodeCount;i++) nodes.push(makeNode()); }
-
-      function drawEdge(a,b,dval){
-        var alpha=(1-Math.sqrt(dval)/cfg.connectDist)*cfg.edgeAlpha;
-        var g=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-        g.addColorStop(0,rgba(a.col,alpha)); g.addColorStop(1,rgba(b.col,alpha));
-        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
-        ctx.strokeStyle=g; ctx.lineWidth=0.65; ctx.stroke();
-      }
-      function drawNode(n,excited){
-        var pulse=1+Math.sin(frame*cfg.pulseSpeed+n.phase)*0.22*n.amp;
-        var r=n.size*pulse, alpha=cfg.nodeAlpha+excited*(1-cfg.nodeAlpha);
-        ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2);
-        ctx.fillStyle=rgba(n.col,alpha); ctx.fill();
-        if(excited>0.08){
-          ctx.beginPath(); ctx.arc(n.x,n.y,r+cfg.glowSize*excited,0,Math.PI*2);
-          ctx.strokeStyle=rgba(n.col,excited*0.32); ctx.lineWidth=1.2; ctx.stroke();
-        }
-      }
-      function tick(){
-        frame++; ctx.clearRect(0,0,W,H);
-        var force=clicking?cfg.clickForce:cfg.repelForce;
-        for(var i=0;i<nodes.length;i++){
-          var n=nodes[i];
-          var mdx=n.x-mouseX, mdy=n.y-mouseY, md2=mdx*mdx+mdy*mdy;
-          if(md2<mr2&&md2>0.01){ var md=Math.sqrt(md2),f=(1-md/cfg.mouseRadius)*force; n.vx+=(mdx/md)*f*10; n.vy+=(mdy/md)*f*10; }
-          n.vx*=cfg.friction; n.vy*=cfg.friction;
-          var spd=Math.sqrt(n.vx*n.vx+n.vy*n.vy);
-          if(spd>4){ n.vx=n.vx/spd*4; n.vy=n.vy/spd*4; }
-          n.x+=n.vx; n.y+=n.vy;
-          var m=20;
-          if(n.x<m) n.vx+=(m-n.x)*0.04;
-          if(n.x>W-m) n.vx-=(n.x-(W-m))*0.04;
-          if(n.y<m) n.vy+=(m-n.y)*0.04;
-          if(n.y>H-m) n.vy-=(n.y-(H-m))*0.04;
-          for(var j=i+1;j<nodes.length;j++){
-            var dist=d2(n.x,n.y,nodes[j].x,nodes[j].y);
-            if(dist<cd2) drawEdge(n,nodes[j],dist);
-          }
-        }
-        for(var i=0;i<nodes.length;i++){
-          var n=nodes[i], dist=d2(n.x,n.y,mouseX,mouseY);
-          drawNode(n,dist<mr2?1-Math.sqrt(dist)/cfg.mouseRadius:0);
-        }
-        raf=requestAnimationFrame(tick);
-      }
-
-      function onMove(e){
-        var rect=canvas.getBoundingClientRect();
-        if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom){
-          mouseX=e.clientX-rect.left; mouseY=e.clientY-rect.top;
-        } else { mouseX=-9999; mouseY=-9999; }
-      }
-      function onDown(){ clicking=true; }
-      function onUp(){ clicking=false; }
-      function onTouch(e){
-        if(!e.touches.length) return;
-        var rect=canvas.getBoundingClientRect();
-        mouseX=e.touches[0].clientX-rect.left; mouseY=e.touches[0].clientY-rect.top;
-      }
-      function onTouchEnd(){ mouseX=-9999; mouseY=-9999; }
-
-      document.addEventListener('mousemove', onMove,     {passive:true});
-      document.addEventListener('mousedown', onDown,     {passive:true});
-      document.addEventListener('mouseup',   onUp,       {passive:true});
-      document.addEventListener('touchmove', onTouch,    {passive:true});
-      document.addEventListener('touchend',  onTouchEnd, {passive:true});
-
-      var ro=new ResizeObserver(function(){ resize(); });
-      ro.observe(parent);
-      resize(); initNodes(); tick();
-      console.log('[neural-bg] running on #'+id);
-
-      return {
-        destroy:function(){ cancelAnimationFrame(raf); ro.disconnect();
-          document.removeEventListener('mousemove',onMove);
-          document.removeEventListener('mousedown',onDown);
-          document.removeEventListener('mouseup',onUp);
-          document.removeEventListener('touchmove',onTouch);
-          document.removeEventListener('touchend',onTouchEnd);
-          ctx.clearRect(0,0,canvas.width,canvas.height); },
-        pause:function(){ cancelAnimationFrame(raf); raf=null; },
-        resume:function(){ if(!raf) tick(); },
-        set:function(patch){ for(var k in patch) cfg[k]=patch[k]; },
-      };
-    }
-    global.initNeuralBg=initNeuralBg;
-  }(window));
-
-  var neuralNet = initNeuralBg('nn-canvas');
-  document.addEventListener('visibilitychange', function(){
-    if(document.hidden) neuralNet.pause(); else neuralNet.resume();
-  });
-  </script>
-
 </body>
 </html>
