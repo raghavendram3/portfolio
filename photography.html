@@ -49,10 +49,10 @@
       </section>
     </main>
 
-    <div class="lightbox" id="lightbox">
+    <dialog aria-label="Photo viewer" class="lightbox" id="lightbox">
       <button class="lightbox__close" aria-label="Close">✕</button>
-      <img class="lightbox__img" id="lightbox-img" src="" alt="">
-    </div>
+      <img class="lightbox__img" id="lightbox-img"  alt="">
+    </dialog>
 
     <footer class="site-footer">
       <div class="container">
@@ -70,11 +70,8 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    
-    // Header scroll effect
-    const header = document.getElementById('header');
-    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 50));
-
+  </script>
+<script>
     // Gallery images
     const images = [
       { src: 'images/berlin.jpg', alt: 'Berlin' },
@@ -98,7 +95,7 @@
 
     const gallery = document.getElementById('gallery');
     images.forEach(img => {
-      const item = document.createElement('div');
+      const item = document.createElement('button');
       item.className = 'gallery-item';
       item.innerHTML = `<img src="${img.src}" alt="${img.alt}" loading="lazy">`;
       item.onclick = () => openLightbox(img.src, img.alt);
@@ -112,18 +109,18 @@
     function openLightbox(src, alt) {
       lightboxImg.src = src;
       lightboxImg.alt = alt;
-      lightbox.classList.add('active');
+      lightbox.showModal();
       document.body.style.overflow = 'hidden';
     }
     
     function closeLightbox() {
-      lightbox.classList.remove('active');
+      lightbox.close();
       document.body.style.overflow = '';
     }
     
     lightbox.onclick = closeLightbox;
     document.querySelector('.lightbox__close').onclick = closeLightbox;
-    document.addEventListener('keydown', e => e.key === 'Escape' && closeLightbox());
-  </script>
-</body>
+    lightbox.onclose = () => document.body.style.overflow = '';
+  
+  </script></body>
 </html>
