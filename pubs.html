@@ -72,25 +72,31 @@
           <div class="publications-list">
             
             <h2 id="first" class="group">First-author research</h2><article class="pub-item"><div class="pub-item__content">
-<h2 class="question">Does the catalyst change shape as the bond breaks?</h2>
-<details open><summary>Research summary</summary>
-<p>Earlier calculations identified breaking the C–OH bond in butanol as the slow step in removing oxygen. We wanted to know whether a static picture of the catalyst still made sense at reaction temperature.</p><p>We used path metadynamics to follow the atoms through bond cleavage. The molybdenum carbide surface stayed largely intact during the simulations. That supports using the same surface structure as a starting point for modelling this step.</p></details>
+<h2 class="question">A higher barrier at 623 K, but the same ranking for dopants</h2>
+                <details open>
+                  <summary>Research summary</summary>
+                  <p>How much does atomic motion matter when butanol loses its hydroxyl group on molybdenum carbide (Mo₂C)? We followed the breaking of the carbon–oxygen bond at 623 K using first-principles molecular dynamics and path metadynamics, a technique that helps sample rare events such as bond breaking.</p>
+                  <p>The calculated free-energy barrier was 38 kcal/mol, compared with 30 kcal/mol from a static calculation. The surface showed no major rearrangement. Entropy may explain part of the difference. Both approaches agreed on the effect of replacing some molybdenum atoms with other metals. Zirconium made cleavage easier, while cobalt made it harder.</p>
+                </details>
 <h3 class="pub-item__title">Understanding the Dynamics of C–OH Bond Activation over Mo₂C under Hydrodeoxygenation Reaction Conditions</h3>
-<div class="pub-item__meta">ChemRxiv · Preprint</div>
+<div class="pub-item__meta">ChemRxiv · Preprint · 2026</div>
 <p class="pub-item__authors"><strong>Meena, R.</strong>; Solé-Daura, A.; Zuilhof, H.; Bitter, J. H.; Ensing, B.; Li, G.</p>
 <div class="pub-item__links"><a href="https://doi.org/10.26434/chemrxiv.15010030/v1">DOI ↗</a></div></div></article>
 <article class="pub-item animate-on-scroll">
               
               <div class="pub-item__content">
-                <h2 class="question">What makes a useful shortcut for screening catalysts?</h2>
-<details ><summary>Research summary</summary>
-<p>Calculating the energy barrier for every possible catalyst is expensive. We used density functional theory (DFT) to compare C–OH cleavage on four crystal faces of Mo₂C, both with and without added transition metals.</p><p>We tested which properties could predict the barrier. A two-dimensional model combined the local arrangement around the added metal, its electronic structure and the reaction energy. This gives us a way to compare candidates while keeping the prediction tied to physical properties.</p></details>
+                <h2 class="question">Can we predict the barrier to breaking a C–OH bond?</h2>
+                <details>
+                  <summary>Research summary</summary>
+                  <p>We used density functional theory (DFT) to calculate how much energy it takes to break a C–OH bond on different molybdenum carbide surfaces. We then tested which properties of the catalyst and reaction could predict that barrier for cases the models had never seen.</p>
+                  <p>Three features stood out across the models — the energy change of the reaction, the position of the metal’s d-band centre and a structural descriptor (d<sub>MC</sub>). Kernel ridge regression gave a mean test error of 0.25 eV. A compact formula with two components, identified using a method called SISSO, gave a test error of 0.14 eV. Both figures are root-mean-square errors against the DFT calculations.</p>
+                </details>
 <h3 class="pub-item__title">Activity Descriptors of Mo<sub>2</sub>C-based Catalysts for C-OH Bond Activation</h3>
                 <div class="pub-item__meta">
                   <span class="pub-item__journal">ChemRxiv · Preprint</span>
                   <span class="pub-item__year">2026</span>
                 </div>
-                <p class="pub-item__authors"><strong>Meena, R.</strong>; Purcell, J. M.; Kluijtmans, W.; Zuilhof, H.; Bitter, J. H.; Ouyang, R.; Li, G.</p>
+                <p class="pub-item__authors"><strong>Meena, R.</strong>; Purcell, M. J.; Kluijtmans, W.; Zuilhof, H.; Bitter, J. H.; Ouyang, R.; Li, G.</p>
                 <div class="pub-item__links">
                   <a href="publications/chemRxiv_2025_v2.pdf" class="pub-item__link">PDF</a>
                   <a href="https://doi.org/10.26434/chemrxiv-2025-pg52l/v2" class="pub-item__link" target="_blank" rel="noopener">DOI</a>
@@ -100,9 +106,12 @@
 <article class="pub-item animate-on-scroll">
               
               <div class="pub-item__content">
-                <h2 class="question">What surface is actually doing the chemistry?</h2>
-<details ><summary>Research summary</summary>
-<p>Removing oxygen from biomass-derived molecules can leave oxygen on the catalyst itself. We compared molybdenum and tungsten carbides with their oxygen-containing counterparts to understand how this changes the reaction.</p><p>Our calculations linked the formation of oxycarbides to both reaction speed and the distribution of products. To explain the differences between catalysts, we need to account for the oxygen they acquire as they work.</p></details>
+                <h2 class="question">How surface oxygen helps remove oxygen from butyric acid</h2>
+                <details>
+                  <summary>Research summary</summary>
+                  <p>Carbide catalysts can partially oxidize when they encounter oxygen-containing molecules. Does that help or hinder the conversion of butyric acid and hydrogen into butane? We compared molybdenum and tungsten carbides with their partially oxidized forms using electronic structure calculations, molecular dynamics and a kinetic model of the reaction steps.</p>
+                  <p>On the partially oxidized surfaces, patches of adsorbed oxygen made carbon–oxygen bonds easier to break and promoted hydrogen addition. Of the four catalysts, the model predicted that molybdenum oxycarbide (Mo₂COₓ) would produce alkanes at the highest rate and with the highest selectivity.</p>
+                </details>
 <h3 class="pub-item__title">Rationalizing Catalytic Performances of Mo/W‐(Oxy)Carbides for Hydrodeoxygenation Reaction</h3>
                 <div class="pub-item__meta">
                   <span class="pub-item__journal">ChemCatChem</span>
@@ -119,10 +128,13 @@
 <article class="pub-item animate-on-scroll">
               
               <div class="pub-item__content">
-                <h2 class="question">Which step slows down oxygen removal?</h2>
-<details ><summary>Research summary</summary>
-<p>We combined DFT calculations for individual reaction steps with a kinetic model of the full network. This let us ask which change to molybdenum carbide might speed up the conversion of butyric acid into hydrocarbons.</p><p>The bottleneck was breaking the C–OH bond in a butanol intermediate. Adding zirconium or niobium lowered the calculated barrier compared with unmodified Mo₂C, pointing to two candidates for experimental testing.</p></details>
-<h3 class="pub-item__title">Toward the Rational Design of More Efficient Mo₂C Catalysts for Hydrodeoxygenation</h3>
+                <h2 class="question">Breaking the C–OH bond in butanol sets the pace</h2>
+                <details>
+                  <summary>Research summary</summary>
+                  <p>Removing oxygen from butyric acid on molybdenum carbide takes several steps. We calculated the energetics of individual reactions with density functional theory, then linked them in a kinetic model to identify which step controlled the overall rate.</p>
+                  <p>The slow step in the model was C–OH cleavage in butanol, an intermediate on the way to butane. Breaking the bond between carbon and the hydroxyl group left a butyl fragment and a hydroxyl group on the surface. Of the metals we tested as substitutes for molybdenum, zirconium and niobium showed the most promise for lowering this barrier. The trend depended on both the size of the added atom and how full its d orbitals were.</p>
+                </details>
+<h3 class="pub-item__title">Toward the Rational Design of More Efficient Mo₂C Catalysts for Hydrodeoxygenation–Mechanism and Descriptor Identification</h3>
                 <div class="pub-item__meta">
                   <span class="pub-item__journal">ACS Catalysis</span>
                   <span class="pub-item__year">2023</span>
@@ -137,10 +149,13 @@
 <article class="pub-item animate-on-scroll">
               
               <div class="pub-item__content">
-                <h2 class="question">How do electron spins line up in a ribbon of carbon?</h2>
-<details ><summary>Research summary</summary>
-<p>The narrowest graphene ribbon with zigzag edges is a useful test of how well electronic structure methods describe interacting electrons. We used quantum Monte Carlo as a benchmark for several density functional approximations.</p><p>The calculations favoured a ground state with localized π electrons and oppositely aligned spins. By comparing the magnetic energy and moment across methods, we could see how well each approximation captured that ordering.</p></details>
-<h3 class="pub-item__title">Ground-state properties of the narrowest zigzag graphene nanoribbon from quantum Monte Carlo</h3>
+                <h2 class="question">Opposing spins in the narrowest zigzag graphene ribbon</h2>
+                <details>
+                  <summary>Research summary</summary>
+                  <p>Imagine a single row of fused benzene rings stretching indefinitely. We used quantum Monte Carlo calculations to ask how the electrons in this narrow carbon ribbon arrange their spins in the lowest-energy state.</p>
+                  <p>The calculations favoured an antiferromagnetic state, in which localized π electrons have opposing spins. The energy gain was 36 ± 3 millielectronvolts per carbon atom. We used this result and the calculated magnetic moment to test less expensive density functional methods and to calibrate the interaction strength in one of them, DFT+U.</p>
+                </details>
+<h3 class="pub-item__title">Ground-state properties of the narrowest zigzag graphene nanoribbon from quantum Monte Carlo and comparison with density functional theory</h3>
                 <div class="pub-item__meta">
                   <span class="pub-item__journal">Journal of Chemical Physics</span>
                   <span class="pub-item__year">2022</span>
